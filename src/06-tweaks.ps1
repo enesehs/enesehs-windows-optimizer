@@ -899,23 +899,27 @@ function Show-DnsPresetsMenu {
 }
 
 function Repair-InternetConnection {
+    param(
+        [string]$ProbeHost = "1.1.1.1"
+    )
+
     Show-Banner
     Write-Host "Internet & Network Stack Repair" -ForegroundColor Yellow
     Write-Host ""
 
     $pingOk = $false
     try {
-        $pingOk = Test-Connection -ComputerName "1.1.1.1" -Count 1 -Quiet -ErrorAction SilentlyContinue
+        $pingOk = Test-Connection -ComputerName $ProbeHost -Count 1 -Quiet -ErrorAction SilentlyContinue
     }
     catch {
         $pingOk = $false
     }
 
     if ($pingOk) {
-        Write-Host ("  {0} ICMP ping to 1.1.1.1 succeeded." -f $Script:GlyphCheck) -ForegroundColor Green
+        Write-Host ("  {0} ICMP ping to {1} succeeded." -f $Script:GlyphCheck, $ProbeHost) -ForegroundColor Green
     }
     else {
-        Write-Host ("  {0} ICMP ping to 1.1.1.1 did not respond (note: some networks block ICMP even when online)." -f $Script:GlyphWarn) -ForegroundColor Yellow
+        Write-Host ("  {0} ICMP ping to {1} did not respond (note: some networks block ICMP even when online)." -f $Script:GlyphWarn, $ProbeHost) -ForegroundColor Yellow
     }
 
     $staticNics = @(Get-StaticIpAdapters)
