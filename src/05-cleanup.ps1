@@ -6,6 +6,8 @@ function Resolve-UniquePaths {
     param(
         [Parameter(Mandatory = $true)]
         [AllowEmptyCollection()]
+        [AllowEmptyString()]
+        [AllowNull()]
         [string[]]$Paths
     )
 
