@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Build Sync, Syntax, Lint & Pester Tests
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify deterministic bundle parity (PowerShell & Python)
+        shell: pwsh
+        run: |
+          ./scripts/build.ps1 -Check
+          python ./scripts/build.py --check
+
+      - name: Check PowerShell AST syntax (zero parse errors)
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path ./src -Filter "*.ps1" -File) + @(Get-Item ./releases/Enesehs-Windows-Optimizer-v1.2.ps1) + @(Get-Item ./scripts/build.ps1)
+          $allErrors = @()
+          foreach ($f in $files) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              foreach ($e in $errors) {
+                $allErrors += "$($f.Name):$($e.Extent.StartLineNumber): $($e.Message)"
+              }
+            }
+          }
+          if ($allErrors.Count -gt 0) {
+            $allErrors | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+          Write-Host "AST syntax check passed for $($files.Count) PowerShell files." -ForegroundColor Green
+
+      - name: Run PSScriptAnalyzer (Error severity gate)
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) {
+            Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+          }
+          $findings = Invoke-ScriptAnalyzer -Path ./releases/Enesehs-Windows-Optimizer-v1.2.ps1 -Severity Error
+          if ($findings) {
+            $findings | Format-Table -AutoSize
+            exit 1
+          }
+          Write-Host "PSScriptAnalyzer passed with 0 errors." -ForegroundColor Green
+
+      - name: Run Pester v5 unit & regression tests
+        shell: pwsh
+        run: |
+          $pester = Get-Module -ListAvailable -Name Pester | Where-Object { $_.Version.Major -ge 5 } | Select-Object -First 1
+          if (-not $pester) {
+            Install-Module -Name Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser -SkipPublisherCheck
+          }
+          Import-Module Pester -MinimumVersion 5.0.0
+          $config = New-PesterConfiguration
+          $config.Run.Path = "./tests/Optimizer.Tests.ps1"
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = "Detailed"
+          Invoke-Pester -Configuration $config

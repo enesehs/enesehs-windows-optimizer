@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="path/white.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="path/dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="path/black.svg" />
     <img src="path/white.svg" alt="Enesehs Windows Optimizer" width="900" />
   </picture>
 </p>
@@ -13,24 +13,36 @@
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows" alt="Windows">
-  <img src="https://img.shields.io/badge/PowerShell-5.1+-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell">
+  <img src="https://img.shields.io/badge/Windows%20PowerShell-5.1-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="Windows PowerShell 5.1">
 </p>
 
 <p align="center">
-  A comprehensive PowerShell-based Windows optimization toolkit designed to enhance system performance, remove bloatware, apply privacy tweaks, and clean up unnecessary files.
+  A zero-dependency, retro-TUI Windows PowerShell optimization toolkit for Windows 10 &amp; 11 with live <code>[ON]/[OFF]</code> state inspection, write-ahead 3-state Registry, Service &amp; DNS rollback, junction-safe cleanup, and policy-backed Windows 11 essentials.
 </p>
 
 ---
 
 ## Quick Start
 
-Run the following command in PowerShell as Administrator:
+Run the following command in PowerShell (automatically uses Windows PowerShell 5.1 and requests Administrator privileges):
 
 ```powershell
 irm enesehs.dev/win | iex
 ```
 
-Or download manually from the [Releases](https://github.com/enesehs/enesehs-windows-optimizer/releases) page.
+Or download `Enesehs-Windows-Optimizer-v1.2.ps1` (and verify its `.sha256` checksum) from the [Releases](https://github.com/enesehs/enesehs-windows-optimizer/releases) page.
+
+---
+
+## What's New in v1.2
+
+- **Write-Ahead 3-State Rollback Engine & Undo Menu:** Captures and atomically saves the original pre-optimizer state (`KeyMissing`, `ValueMissing`, `ValuePresent` + Base64 binary, Service `StartType`/`DelayedAutostart`/`WasRunning`, and Physical NIC IPv4/IPv6 DNS) to `%LOCALAPPDATA%\EnesehsWindowsOptimizer\Backups\baseline.json` **before** applying any change. Corrupted baseline files are backed up as `.corrupt.<timestamp>` rather than overwritten.
+- **Cross-Account UAC & PowerShell 5.1 Guards:** Detects when elevated under a different administrator account than the interactive desktop user and blocks `HKCU` tweaks to avoid modifying the wrong profile; auto-relaunches into Windows PowerShell 5.1 if invoked from PowerShell 7+ so `Checkpoint-Computer`/Appx/WMI cmdlets behave reliably. Fallback elevation URL is pinned to release tag `v1.2`.
+- **Policy-Backed Windows 11 Essentials & Dedicated Explorer Category:** Official Group Policy toggles for integrated Copilot (with standalone 24H2 Copilot app selectable in Bloatware Manager), Widgets, Start Menu Ads & Consumer Apps, Bing Search, plus a dedicated **File Explorer & Shell UX** category (Classic Context Menu with parent CLSID cleanup, File Extensions, Launch to This PC).
+- **Selectable Bloatware & Services Managers:** Pick specific items (`1,3,5-8`) or use `safe` — **Xbox / Game Pass apps and services are preserved by default**.
+- **Junction-Safe, Deduplicated Cleanup:** Never follows NTFS junctions/symlinks, deduplicates overlapping `%TEMP%` paths, protects `Prefetch`, GPU shader caches (`DXCache`/`GLCache`), `Windows.old`, and user `.log`/`.bak`/`.old` files, and offers a Windows Disk Cleanup (`cleanmgr.exe`) launcher for TrustedInstaller-owned system archives.
+- **Locale-Independent & Verified Hardening:** Persisted GUID tracking for Ultimate Performance (works on Turkish & all non-English Windows without duplicating plans), SID-based `icacls` (`*S-1-5-32-544`/`*S-1-5-32-545`) with exit-code verification for MSI 2502/2503 repair, confirmed-only Network Stack Reset with static-IP/RDP warnings, Event Log archiving restricted strictly to `Application`/`System` (never touches `Security` log), and Microsoft-recommended Automatic Pagefile inspection/reset.
+- **Modular Source + Deterministic Single-File Build & CI:** Clean pure-ASCII `src/*.ps1` modules compiled via `scripts/build.ps1` / `scripts/build.py` into an obfuscation-free single `.ps1` release verified by GitHub Actions (`PSScriptAnalyzer` + `Pester v5`).
 
 ---
 
@@ -45,105 +57,52 @@ Or download manually from the [Releases](https://github.com/enesehs/enesehs-wind
 
 ## Features
 
-### System Optimization
+### System Maintenance & Diagnostics
 
 | Feature | Description |
 |---------|-------------|
-| **Disk Cleanup** | Removes temporary files, Windows Update cache, crash dumps, prefetch files, and driver residues |
-| **Disk Repair** | Scans and repairs disk errors using `chkdsk` and `Repair-Volume` |
-| **System File Repair** | Runs SFC and DISM tools to repair corrupted Windows system files |
-| **RAM Optimization** | Analyzes memory usage and launches Windows Memory Diagnostic |
-| **Disk Health Check** | Reports physical disk health status using S.M.A.R.T. data |
-| **Temperature Monitoring** | Displays CPU thermal zone temperatures |
+| **Automatic System Optimization** | Unattended safe sequence: Temp-only Disk Cleanup (preserves `Windows.old` & Recycle Bin, restores `StateFlags0001`), Online Volume Scan, `DISM RestoreHealth -> SFC -> ComponentCleanup`, Update Check, Defender Quick Scan, RAM Usage & S.M.A.R.T. Disk Health |
+| **System File Repair** | Runs `DISM /RestoreHealth` **before** `sfc /scannow` and `StartComponentCleanup`, checking real exit codes |
+| **Disk Health & Repair** | Online `Repair-Volume -Scan` with read-only `chkdsk` fallback and S.M.A.R.T. reliability counters |
+| **System Diagnostics** | Hardware & OS Overview, WinSAT Performance Scores (with optional refresh), and read-only Windows License Diagnostics |
 
-### Performance Tweaks
+### Safe File Cleanup
 
-| Feature | Description |
-|---------|-------------|
-| **Ultimate Performance** | Enables the hidden Ultimate Performance power plan |
-| **Visual Effects Optimizer** | Disables animations and visual effects for better responsiveness |
-| **Virtual Memory Optimizer** | Auto-configures pagefile size based on RAM |
-| **Disk Optimization** | Runs TRIM for SSDs, Defragmentation for HDDs |
-| **Services Optimizer** | Disables unnecessary services (Fax, Xbox, Remote Registry, etc.) |
+| Category | Default (`safe`) | Notes |
+|----------|------------------|-------|
+| **User & System Temp + Crash Dumps** | Included | Deduplicates `%TEMP%` and `%LOCALAPPDATA%\Temp`, skips NTFS junctions |
+| **Windows Update & Delivery Optimization Cache** | Included | Safely pauses and restarts `wuauserv`/`bits` |
+| **Recycle Bin** | Included | Empties Recycle Bin |
+| **Browser Caches (Edge, Chrome, Brave, Firefox)** | Optional | Preserves logins/cookies; close browsers first |
+| **NVIDIA Driver Installer Cache** | Optional | Cleans installer downloads only; active GPU shader caches untouched |
+| **Windows Disk Cleanup GUI (`[W]`)** | Manual | Launches `cleanmgr.exe` so Windows safely handles `Windows.old` / TrustedInstaller files |
 
-### Gaming Optimizations
+### Windows Tweaks & Win11 Essentials (Write-Ahead Reversible `[ON]/[OFF]`)
 
-| Feature | Description |
-|---------|-------------|
-| **Gaming Mode** | Enables Windows Game Mode with optimized settings |
-| **Mouse Acceleration** | Disables mouse acceleration for precise aiming |
-| **Fullscreen Optimizations** | Disables FSO for better game compatibility |
-| **Network Latency** | Disables Nagle's Algorithm and network throttling for lower ping |
+| Group | Included Tweaks & Tools |
+|-------|-------------------------|
+| **Privacy & Win11 Essentials** | Telemetry, Activity/Ads/Tailored/Typing Data (`Safe`), Windows Location Policy (`Moderate`), Integrated Copilot Policy, Widgets Policy, Start Menu Ads & Consumer Apps, Bing Search, Cortana (Win10 only) |
+| **Performance & Power** | Ultimate Performance Power Plan (locale-safe GUID, `Moderate` for laptops), Visual Effects Optimizer, Search Indexing (`WSearch`), Virtual Memory Inspector & Automatic Reset, SSD TRIM / HDD Defrag |
+| **Gaming Optimizations** | Gaming Mode / Raw Mouse / MMCSS Priority (preserves VRR/Auto HDR), Game DVR / Game Bar, Optional Fullscreen Optimizations |
+| **File Explorer & Shell UX** | Classic Right-Click Context Menu (Win11, cleans empty parent CLSID key on revert), Explorer Power-User Tweaks (Show File Extensions + Launch to This PC) |
+| **Network & DNS Presets** | Network Latency (`InterfaceGuid` physical NICs), Reversible Physical-NIC DNS Presets (**AdGuard**, **Cloudflare**, **Cloudflare Security**, **Quad9**, **Google**, **Restore Original DNS**, **Reset to DHCP** — VPN/virtual adapters excluded), Confirmed Internet Stack Repair (warns on static IPs & RDP/SSH) |
+| **Selectable Bloatware & Services** | Multi-select (`1,3,5-8`, `safe`, `all`) preserving Xbox / Game Pass in `safe` mode, plus optional 24H2 Copilot app removal and write-ahead service rollback (restarts previously running services on revert) |
+| **System Tools & Recovery** | System Restore Point (restores frequency policy in `finally`), Undo / Restore Applied Tweaks, SID-based MSI 2502/2503 Fix, Application/System Event Log Archive & Clear (excludes `Security`), Startup Overview |
 
-### Privacy & Security
+### Tweak Apps (Multi-Select Winget Catalog)
 
-| Feature | Description |
-|---------|-------------|
-| **Telemetry** | Disables Windows telemetry and diagnostic data collection |
-| **Cortana** | Disables Cortana assistant |
-| **Activity History** | Disables activity tracking and timeline |
-| **Advertising ID** | Disables personalized advertising |
-| **Location Tracking** | Disables location services |
-| **Typing Data** | Disables keyboard data collection |
+Install one or multiple apps at once (`1,4,6` or `1-3`) or run confirmed `[U]` (`winget upgrade --all`) directly in-console with truthful exit-code reporting:
 
-### Bloatware Removal
-
-Removes pre-installed Windows apps including:
-
-- 3D Builder, Bing News, Bing Weather
-- Solitaire Collection, People, Skype
-- Xbox apps, Groove Music, Movies & TV
-- Candy Crush Saga, Candy Crush Soda, Clipchamp
-- Feedback Hub, Get Help, Tips
-
-### Network Tools
-
-| Feature | Description |
-|---------|-------------|
-| **Internet Repair** | Resets Winsock, IP stack, flushes DNS cache |
-| **AdGuard DNS** | Configures ad-blocking DNS servers (94.140.14.14, 94.140.15.15) |
-| **DNS Reset** | Removes custom DNS and reverts to DHCP |
-| **TCP Optimization** | Optimizes TCP settings for lower latency |
-| **LSO Disable** | Disables Large Send Offload to prevent packet issues |
-
-### Windows Tweaks
-
-| Feature | Description |
-|---------|-------------|
-| **Classic Context Menu** | Restores Windows 10 style right-click menu on Windows 11 |
-| **Game DVR** | Disables Xbox Game Bar and DVR recording |
-| **Search Indexing** | Disables Windows Search indexing service |
-| **Event Logs** | Clears all Windows event logs |
-| **MSI Installer Fix** | Fixes error 2502/2503 by resetting temp folder permissions |
-| **Adobe Popup Blocker** | Blocks Adobe license verification popups via hosts file GenP |
-
-### Utility Apps
-
-Quick installation of recommended applications via winget:
-
-- **NanaZip** - Modern file archiver
-- **PowerToys** - Microsoft power user utilities
-- **Everything** - Instant file search
-- **EarTrumpet** - Per-app volume control
-- **QuickLook** - Spacebar file preview
-- **Flow Launcher** - App launcher
-- And 15+ more productivity tools
-
-### Windows Activation (Beta)
-
-- Generic key installation based on Windows edition
-- KMS activation support
-- License backup and restore
-- Activation period renewal
+- **NanaZip**, **Nilesoft Shell**, **EarTrumpet**, **Everything**, **ExplorerBlurMica**, **PowerToys**, **QuickLook**, **UniGetUI**, **Windhawk**, **Bulk Crap Uninstaller**, **Revo Uninstaller**, **qBittorrent**, **Playnite**, **Syncthing**, **Bulk Rename Utility**, **AltSnap**, **Deskflow**, **System Informer**, **LocalSend**, **Flow Launcher**, and **Chrome Remote Desktop**.
 
 ---
 
 ## Requirements
 
-- **Operating System**: Windows 10 or Windows 11
-- **PowerShell**: Version 5.1 or higher
-- **Permissions**: Administrator privileges required
-- **Internet**: Required for winget app installations and some features
+- **Operating System**: Windows 10 (1803+) or Windows 11 (22H2 / 23H2 / 24H2 / 25H2)
+- **PowerShell**: Windows PowerShell 5.1 (if launched from PowerShell 7+, the script automatically relaunches in Windows PowerShell 5.1 for full `Checkpoint-Computer`/Appx/WMI compatibility)
+- **Permissions**: Administrator privileges (requested automatically on launch; elevating with the same interactive user account is recommended for `HKCU` tweaks)
+- **Internet**: Required only for `irm | iex` launch and `winget` app installations
 
 ---
 
@@ -155,48 +114,77 @@ Quick installation of recommended applications via winget:
 irm enesehs.dev/win | iex
 ```
 
-### Method 2: Manual Download
+### Method 2: Manual Download + Checksum Verification
 
-1. Download the latest `.ps1` file from [Releases](https://github.com/enesehs/enesehs-windows-optimizer/releases)
-2. Right-click the file and select "Run with PowerShell"
-3. If prompted, allow the script to run as Administrator
+1. Download `Enesehs-Windows-Optimizer-v1.2.ps1` and `Enesehs-Windows-Optimizer-v1.2.ps1.sha256` from [Releases](https://github.com/enesehs/enesehs-windows-optimizer/releases)
+2. Verify the SHA-256 hash:
+   ```powershell
+   Get-FileHash .\Enesehs-Windows-Optimizer-v1.2.ps1 -Algorithm SHA256
+   ```
+3. Run via Windows PowerShell 5.1:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\Enesehs-Windows-Optimizer-v1.2.ps1"
+   ```
 
 ### Method 3: Clone Repository
 
 ```bash
 git clone https://github.com/enesehs/enesehs-windows-optimizer.git
 cd enesehs-windows-optimizer/releases
-powershell -ExecutionPolicy Bypass -File "Enesehs-Windows-Optimizer-v1.0.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "Enesehs-Windows-Optimizer-v1.2.ps1"
 ```
 
 ---
 
 ## Usage
 
-1. Launch the optimizer using one of the installation methods above
-2. The script will automatically request Administrator privileges if needed
-3. Use the numbered menu to navigate between options:
-   - **[1]** Automatic System Optimization - Runs all optimization tasks sequentially
-   - **[2]** Manual System Optimization - Choose individual optimization tasks
-   - **[3]** Clean Unnecessary Files - Remove temp files and driver residues
-   - **[4]** Windows Tweaks - Access all tweaks and optimizations
-   - **[5]** Tweak Apps - Install recommended utility applications
-   - **[6]** Windows License Activation - Manage Windows activation
-   - **[7]** About - View program information
+1. Launch the optimizer using one of the methods above (Admin UAC prompt appears before logs or resizing).
+2. Navigate using the numbered menu:
+   - **[1]** Automatic System Optimization — Unattended safe maintenance & health checks
+   - **[2]** Manual System Optimization — Run individual maintenance tasks
+   - **[3]** Clean Unnecessary Files — Safe, deduplicated, junction-guarded cleanup
+   - **[4]** Windows Tweaks & Win11 Essentials — Categorized tweaks with live `[ON]/[OFF]/[PARTIAL]` badges
+   - **[5]** Undo / Restore Applied Tweaks — Revert individual or all recorded baseline tweak groups
+   - **[6]** Tweak Apps — Multi-select `winget` catalog & confirmed `winget upgrade --all`
+   - **[7]** System Diagnostics — Hardware overview, WinSAT scores, read-only Windows License info
+   - **[8]** About — Version, paths, and license info
+   - **[0]** Exit
 
 ---
 
-## Safety
+## Safety, Logs & Rollback
 
-> ⚠️ **Warning:** Always create a backup before making system changes!
+> **Recommended:** Create a **System Restore Point** (prompted automatically before your first tweak, or anytime under `[4] Windows Tweaks -> [8] System Tools -> [1] Create System Restore Point`).
 
-Before applying any system modifications, it is recommended to:
+- **Session Logs & Event Logs:** `%LOCALAPPDATA%\EnesehsWindowsOptimizer\Logs\`
+- **Write-Ahead Rollback Baseline:** `%LOCALAPPDATA%\EnesehsWindowsOptimizer\Backups\baseline.json`
+- **Event Log `.evtx` Archives:** `%LOCALAPPDATA%\EnesehsWindowsOptimizer\Backups\EventLogs_<timestamp>\`
+- Every Registry, Service, Power Plan, and DNS change records its original state before mutating the system and can be reverted via **[5] Undo / Restore Applied Tweaks**.
 
-1. **Create a System Restore Point** (Option 1 in Windows Tweaks menu)
-2. **Backup important data**
-3. **Review the changes** before confirming
+---
 
-All operations are logged to `%USERPROFILE%\Enesehs's-Windows-Optimizer\` for troubleshooting.
+## Development, Testing & Release Checklist
+
+Source modules live in `src/` and are deterministically bundled (zero minification or obfuscation) into `releases/Enesehs-Windows-Optimizer-v1.2.ps1`:
+
+```powershell
+# Windows / PowerShell
+./scripts/build.ps1
+./scripts/build.ps1 -Check
+Invoke-Pester -Path ./tests/Optimizer.Tests.ps1
+```
+
+```bash
+# Linux / macOS
+python3 scripts/build.py
+python3 scripts/build.py --check
+```
+
+### Recommended Manual Check Before Tagging (Non-English / Turkish Windows VM)
+- Verify Ultimate Performance apply/revert twice creates **zero** duplicate plans in `powercfg /list`
+- Verify `Repair-MSIInstaller` SID ACLs (`*S-1-5-32-544`/`*S-1-5-32-545`) exit with code `0` on non-English Windows
+- Verify DNS preset excludes active VPN/virtual adapters and `[U]` restores original static/DHCP DNS
+- Verify cross-account UAC warning blocks `HKCU` tweaks cleanly
 
 ---
 
@@ -204,10 +192,11 @@ All operations are logged to `%USERPROFILE%\Enesehs's-Windows-Optimizer\` for tr
 
 | Issue | Solution |
 |-------|----------|
-| Script won't run | Right-click PowerShell, select "Run as Administrator" |
+| Script won't elevate | Right-click Windows PowerShell, select **Run as Administrator** |
+| Cross-account UAC warning | Sign in with an administrator account directly to apply per-user (`HKCU`) Explorer/mouse/visual tweaks |
 | Execution policy error | Run `Set-ExecutionPolicy Bypass -Scope Process` first |
-| Features not working | Ensure you have the latest Windows updates installed |
-| Antivirus blocking | Add an exclusion for the script or disable real-time protection temporarily |
+| Winget not found | Install **App Installer** from the Microsoft Store |
+| Need to undo changes | Open **[5] Undo / Restore Applied Tweaks** or restore from your Windows System Restore Point |
 
 ---
 
@@ -217,11 +206,9 @@ Contributions are welcome! Please:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/new-feature`)
-3. Commit your changes (`git commit -m 'Add new feature'`)
-4. Push to the branch (`git push origin feature/new-feature`)
+3. Edit files under `src/` (do not hand-edit `releases/Enesehs-Windows-Optimizer-v1.2.ps1`)
+4. Rebuild with `scripts/build.ps1` or `scripts/build.py` and ensure CI (`PSScriptAnalyzer` + `Pester`) passes
 5. Open a Pull Request
-
-For bug reports and feature requests, please use the [Issues](https://github.com/enesehs/enesehs-windows-optimizer/issues) page.
 
 ---
 
@@ -240,5 +227,5 @@ This project is licensed under the [MIT License](LICENSE).
 ---
 
 <p align="center">
-  Made with by <a href="https://enesehs.dev"> enesehs</a> for you <3
+  Made with care by <a href="https://enesehs.dev">enesehs</a>
 </p>
