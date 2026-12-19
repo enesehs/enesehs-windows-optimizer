@@ -51,7 +51,8 @@ function Show-MainMenu {
             Write-BoxRow -Text "[5] Undo / Restore Applied Tweaks" -Badge $undoBadge -BadgeColor $undoColor -InnerWidth $inner
             Write-BoxRow -Text "[6] Tweak Apps (Winget Catalog)" -InnerWidth $inner
             Write-BoxRow -Text "[7] System Diagnostics (Hardware, WinSAT & License)" -InnerWidth $inner
-            Write-BoxRow -Text "[8] About" -InnerWidth $inner
+            Write-BoxRow -Text "[8] Windows License & Activation Manager" -InnerWidth $inner
+            Write-BoxRow -Text "[9] About" -InnerWidth $inner
             Write-BoxDivider -InnerWidth $inner
             Write-BoxRow -Text "[0] Exit" -TextColor DarkGray -InnerWidth $inner
             Write-BoxBottom -InnerWidth $inner
@@ -67,7 +68,8 @@ function Show-MainMenu {
                 "5" { Show-UndoMenu }
                 "6" { Show-TweakAppsMenu }
                 "7" { Show-DiagnosticsMenu }
-                "8" { Show-About }
+                "8" { Show-LicenseMenu }
+                "9" { Show-About }
                 "0" { return }
                 default {
                     Write-Host "Invalid selection. Please try again." -ForegroundColor Red

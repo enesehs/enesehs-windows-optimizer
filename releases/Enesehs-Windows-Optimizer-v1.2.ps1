@@ -425,7 +425,7 @@ public static extern int GetSystemMetrics(int nIndex);
         }
 
         $Host.UI.RawUI.BackgroundColor = "Black"
-        $Host.UI.RawUI.ForegroundColor = "Gray"
+        $Host.UI.RawUI.ForegroundColor = "White"
         Clear-Host
     }
     catch {
@@ -538,66 +538,632 @@ function Format-StateBadge {
     }
 }
 
+function Get-SkullFrames {
+    return @(
+        @'
+                                              
+                =+++*++++++==-                
+             ++***######***+++=-:             
+           +**######%#%####***++=-:           
+          +*###%%%%%%%%%%%###**+==-:          
+         +**##%%%%@@@@@@@%%###*++==-:         
+        =+**##%%%@@@@@@@@@%%##*++=--:.        
+        =+**##%%%@@@@@@@@@%%##*++=--:.        
+        -=+*##%%%@@@@@@@@@%%##**+=-:..        
+         -=#%%@+.  %@@@@@@*  .*#*+=..         
+         :=+*+       -==.       =-:..         
+         =*#%%       +--:       %#+=.         
+         *#%@@@*    %    #    %@@%*=-         
+         :==++=+*@%%%    #*#@#++==:..         
+            ...=*#%%@@=+@%#*+=:...            
+                ++**+-%%.=*=-:                
+                -==*+***+==:..                
+                 =++++++==-:.                 
+                   ........                   
+                                              
+'@,
+        @'
+                                              
+                =++++++++++==-                
+             =+***######****++==-             
+           =+*#############***++=-:           
+          +**###%%%%%%%%%%###**++=-:.         
+         +**##%%%%@@@@@@@%%%##**+==-:.        
+        -+**##%%%@@@@@@@@@%%##**+==-:.        
+        -+**##%%%@@@@@@@@@%%##*++==-:.        
+        -+*##%%%%@@@@@@@@%%%##*+==-:..        
+        -*#%*  .*@@@@@%.  :@%#*+-..:..        
+         ==       ==-        ==-:....         
+        *#%       =--        %#*+=..          
+       +#%@@%    %    %   +%@@@#*=:           
+        -====#@%#%   %%#@@++++==:..           
+           .:+*#%%#+#@@%#**-...               
+              +++*+.-:-#*+-.                  
+               -=*+***+==-:.                  
+               -=++++++==-..                  
+                  .......                     
+                                              
+'@,
+        @'
+                                              
+                 =+++*+++++==-                
+             =+***######****++==-:            
+           =+*######%%#####***++==-:          
+          +**###%%%%%%%%%%###**++==-:         
+         =**##%%%%@@@@@@@%%%##**++=-:.        
+         +**##%%%@@@@@@@@@%%##**++=--:.       
+        -+**##%%%@@@@@@@@@%%##*++==-::.       
+        =**##%%%%@@@@@@@@%%##**+==--:..       
+       +*#. *%%%%@+.  :@@%%#+=--=--:..        
+        =     :=+:       +**==---::..         
+       *%       --       %%#**=:....          
+      +#%@#   ##   %   #%@@@#*=-..            
+       -=++##*#   #%%@*==+++=-:.              
+          .=+#%%#@@@@%%#=...                  
+            ==+#*:**##*=-.                    
+             -==%%+**+==-.                    
+              -=++++++==:.                    
+                ........                      
+                                              
+'@,
+        @'
+                                              
+                 =++***+++++==-               
+              +***######*****++==-            
+            +*#####%%%######***++=-:          
+          +**##%%%%%%%%%%%####**++=--.        
+         =**##%%%%@@@@@@@%%%##**++==-:.       
+         +**##%%%@@@@@@@@@%%%##*++==-:.       
+        -+**##%%%@@@@@@@@@%%##**++=--:.       
+        +**##%%%%@@@@@@@@%%##**++==-::.       
+       +. ####%.. *@@@%%#*+=+++==--::..       
+       =   .-=-=    .**##*+====--::...        
+       #     ::+     %%%##*+-::::...          
+      +#@    #  ## *%@@@@%*+-......           
+      :-=+#+   %%%#-==+++--:...               
+          =*#*%@@@@@*-...                     
+          :=+=*#%%%#*+-..                     
+            -++=**++++=:.                     
+             -=++++++=-:.                     
+               .......                        
+                                              
+'@,
+        @'
+                                              
+                 =+++**+++++==-               
+              +***######*****++==-            
+            +*####%%%%%#####***++==-.         
+          +**###%%%%%%%%%%%###**++==-:        
+         =**##%%%%@@@@@@@@%%%##**++=-:.       
+         +**##%%%@@@@@@@@@@%%##**++=--:       
+        -+**##%%%@@@@@@@@@@%%##**+==-:..      
+        +**###%%%@@@@@@@@%%%##**+==--:..      
+       -+**#..:#%@@@%%######**++==--:..       
+       : .-++    =#%%##****++===--::..        
+       *    :    #%%%##*+===----:....         
+      =#%     #-#%@@@@%*+-...:.....           
+       -=+*  #%+-==+===-......                
+         =*##%@@%#-.....                      
+         :=#**#%%#*+=-.                       
+           =++++****+=:                       
+            -=++***+=-.                       
+              .......                         
+                                              
+'@,
+        @'
+                                              
+                 =+++***++++==-               
+              +***#######****+++=-:           
+            +**####%%%%%#####**+++=-:         
+          +**###%%%%%%%%%%%###***++=-:        
+         =**##%%%%@@@@@@@@%%%##**++==-:       
+         +**##%%%@@@@@@@@@@%%%##*++==-:.      
+        -+**##%%%@@@@@@@@@@%%##**++==-:.      
+        =+*##%%%@@@@@@@@@%%%##**++==-:..      
+       =++.-#%%@@@@%%%%%####**++==--:..       
+        :=*  =**#@@%%%%****+++==--::..        
+        =  - *#%%%###***++===---::...         
+        #   =*%@@@@%#*-..:-::::....           
+        -= #*-=++++=:........                 
+         +##%#*-.......                       
+         =+*##%##*+=-.                        
+          -==+*##%#*=-                        
+           :-=+****+-:                        
+              ......                          
+                                              
+'@,
+        @'
+                                              
+                 =++****++++==-               
+              +***########***+++=-:           
+            +**####%%%%%#####***++=-:         
+          +**###%%%%%%%%%%%%###**++=-:        
+         =**##%%%%@@@@@@@@@%%%##**+==-:       
+         +**##%%%@@@@@@@@@@@%%##**+==-:.      
+        -+**##%%%%@@@@@@@@@@%%##*++==-:.      
+        =**##%%%@%%%@@@@@%%%%##*++==-:..      
+       -.*##%@@@%%##%%%%%####**++==-:..       
+        -*-+*%@@@@%%#******+++===-::...       
+          :*#%%%%##%%*+++====---::...         
+          *#%@@@@%*=::------:::....           
+          :==+++-..::.......                  
+         *##+.....--:..                       
+         =**####**+=:.                        
+          -=+*#%@%#*=.                        
+           :=++***+=:.                        
+              ......                          
+                                              
+'@,
+        @'
+                                              
+                 =++***++++++=-               
+              +***########***+++=-:           
+            +*#####%%%%%%####***++=-:         
+          +**###%%%%%%%%%%%%###**++=-:        
+         =**##%%%%@@@@@@@@@%%%##**+==-:       
+         +**##%%%@@@@@@@@@@@%%##**+==-:.      
+        -+**###%%%@@@@@@@@@@%%##*++=--:.      
+        +*#######%%%@@@@@@%%%##*++==-:..      
+       -*#%%@%#*####%%%%%####**++==-:..       
+        .+*#@@@%***********+++===-::..        
+        =*#%%%%@@@#+++++++====--::...         
+        *#%@@@@*+=----------::.....           
+        :==++-..--:::.:......                 
+         +=....-+++=-..                       
+         =+*#####*+=-.                        
+          :=+#%@@%#*=:                        
+           :=+****+=:.                        
+              ......                          
+                                              
+'@,
+        @'
+                                              
+                 =++***+*+++==-               
+              +***#######*****++=-            
+            +**#####%%%%%####***++=-.         
+          +**###%%%%%%%%%%%%###**++=-:        
+         =**###%%%%@@@@@@@@%%%##**+==-.       
+         +**###%%%@@@@@@@@@@%%##**+==-:       
+        -+***##%%%@@@@@@@@@@%%##*++=--:.      
+        +*****###%%%%@@@@@%%%##*++=--:..      
+       +#%#*****#####%%%%####**++=--:..       
+       -+#%%#*++***********+++===-::..        
+       +##%%@@@#+=+++++++=====--::...         
+      =*#%@@@%===---------::.......           
+       -=+=:.:---::..:........                
+         =...:=****+=:..                      
+         :=**#%%%#*+=:.                       
+           =+#%@@@%#+-:                       
+            -+****++=:.                       
+              .......                         
+                                              
+'@,
+        @'
+                                              
+                 =++++**++++==-               
+              +****######****++==-            
+            +**####%%%%%#####**++==:          
+          +**###%%%%%%%%%%%%##***+=--.        
+         =+*###%%%%@@@@@@@@%%##**++=-:.       
+         +**###%%%@@@@@@@@@@%%##*++=-:.       
+        -++**##%%%@@@@@@@@@@%%##*+==-:.       
+        +++***###%%%%@@@@@%%%##*++=-::.       
+       *#+=++****####%%%%###**++==-:...       
+       =*#*+=++++**********+++==--:...        
+       *##%%%+====+++++++====--::...          
+      +#%@@#*+=---------::.........           
+      :==-:-==--:..............               
+          ..-=*##%#*=:...                     
+          :=+*#%%%%#+=-:.                     
+            =*#@@@@%*+=-.                     
+             =+**##++=-:.                     
+               .......                        
+                                              
+'@,
+        @'
+                                              
+                 +++++**++++=-                
+             =+***#######****++=-:            
+           =+**####%%%%#####***++=-:          
+          +**###%%%%%%%%%%%###**++=-:         
+         =+*###%%%%@@@@@@@%%%##**+==-.        
+         +**###%%%@@@@@@@@@%%##**+==-:.       
+        -++**##%%%@@@@@@@@@%%##*++=--:.       
+        -=+***###%%%%@@@@%%%##*++==-:..       
+       +=-=++****####%%%####**++=--:..        
+        ++--=++++*********+++===-::..         
+       *###+--====++++++=====--::...          
+      +*#%#+=-::------::..........            
+       ----===-:................              
+          ..-=*#%%%#=-:.....                  
+            =+*#%@@@#**+-.                    
+             =*#@@@@%#**=:                    
+              =+**##**+=:.                    
+                ........                      
+                                              
+'@,
+        @'
+                                              
+                -+++++*++++==-                
+             =+***######****++==-             
+           =***####%%%%#####**++==:           
+          +**###%%%%%%%%%%###**++=--.         
+         +**###%%%@@@@@@@@%%##**+==-:.        
+        -+**##%%%@@@@@@@@@@%%#**++=-:.        
+        =++**##%%%@@@@@@@@@%%#**+==-:.        
+        -=+***###%%%@@@@@%%##**+==-::.        
+        --=++***#####%%####**++==-::..        
+         --==++++*********+++==--:...         
+        +*+:--====+++++=====--::....          
+       +*#*=-.:-----::.............           
+        ---=--:.................::.           
+           .:-+*#%##===-::-:...               
+              =*#%%@@%%#*+-.                  
+               +#%@@@@%%#+=.                  
+               -+**####*+-:.                  
+                  .......                     
+                                              
+'@,
+        @'
+                                              
+                =+++++*++++==-                
+             +****#####*****++==-             
+           +**#####%%%#####***++=-:           
+          +*###%%%%%%%%%%%###**++=-:          
+         +**##%%%%@@@@@@@%%%#**++==-.         
+        =+**##%%%@@@@@@@@@%%##*++==-:.        
+        =+**###%%@@@@@@@@@%%##*++=--:.        
+        -=+**###%%%%@@@@%%%##*++=--:..        
+         ==++***####%%%####*++==--:..         
+         :-==+++*********+++==--::...         
+         ==:--===++++++====---::.....         
+         **=.::-::::...............-:         
+         :-=--:..................:-:.         
+             .-=+***=====-===-...             
+                +*#%@@@@%#*+-.                
+                -*#%@@@@@%*+-.                
+                 =+*#%%%#*=-.                 
+                   ........                   
+                                              
+'@,
+        @'
+                                              
+                +++++*++++==-:                
+             +***######****+++=-:             
+           +**####%%%######**++==-:           
+         =**###%%%%%%%%%%###**++==-:          
+        =+*###%%%@@@@@@@%%%##**++=--.         
+        =**##%%%@@@@@@@@@%%%#**++=-::.        
+        =+**##%%%@@@@@@@@%%##**+==-:..        
+        =++**###%%%@@@@%%%##**+==--:..        
+        -=+++**#####%%####**++==-::...        
+         :-=++++********++++==--:....         
+          .---===+++++=====--:::...:--        
+           +.:::.........::::.....-=+-.       
+           .---..................:---:        
+               .:=++======***+=-:..           
+                  +*#%%@@@%#*+-.              
+                  +#%@@@@@@#*+:               
+                  :++##%%#*+=:.               
+                     .......                  
+                                              
+'@,
+        @'
+                                              
+                +++++*++++==-                 
+            =+***#####*****++==-.             
+          +**####%%%%#####***++==-.           
+         +*###%%%%%%%%%%%###**++==-.          
+        +**##%%%%@@@@@@@%%%##**+==-:.         
+       =+**##%%@@@@@@@@@@%%##**++=-:.         
+       =+**##%%%@@@@@@@@@%%##*++==-:..        
+       -=+**###%%%@@@@@%%%##*++==--:..        
+        -=++***####%%%####**++==-::....       
+         -==+++*********+++===--:...::        
+          :--===++++++=====--::...:++=-       
+            ........::::::::....:-+*#+-.      
+              .................:--==--.       
+                  .==----=#%##*+-:..          
+                    +*#%%%@@%#*=-.            
+                    +#%%@@@@%#+-.             
+                    -+######+=-.              
+                      ........                
+                                              
+'@,
+        @'
+                                              
+               =++++**++++==-                 
+            +***######*****++==-              
+          +**####%%%%#####***++=--            
+        =+*###%%%%%%%%%%%###**++==-.          
+       -+*##%%%%@@@@@@@@%%###**+==-:.         
+       =**##%%%@@@@@@@@@@%%##**+==-:.         
+       =+**##%%@@@@@@@@@%%%##*++==-:..        
+       =++**##%%%%@@@@%%%###*++==--:..        
+       :=++***####%%%%###**+++==-::.-=-       
+        :-=++++*********+++===--:.:==-.       
+          :-====++++++=====--:::-*##*+-       
+           ......:::::---:::..:-=*#%#+=:      
+               ..............:--===---..      
+                     :---*#%@##+=-..          
+                     -**##%@%%#*+-:.          
+                     =*##%@@@@#+=.            
+                     :+****##+=-.             
+                        .......               
+                                              
+'@,
+        @'
+                                              
+               ++++++*++++==-                 
+            +***#######****++==-              
+         =+*####%%%%%#####***++==-            
+        +*###%%%%%%%%%%%%###**++==-:          
+       +**##%%%%@@@@@@@@%%###**++=-:.         
+       +**##%%%@@@@@@@@@@%%##**++=-:.         
+      -+**##%%%@@@@@@@@@%%%##*++==-:..        
+      :=+**###%%%@@@@@%%%%##*++==----:        
+       -=++***####%%%%####**++==--=++=:       
+        -==+++**********+++===--=+**+:.       
+         :--===+++++++=====---+%@%##+=:       
+           .....::-------:::-=+*@@@%*+-.      
+                ...........::-==---=-:.       
+                      .:-+#%##*+-:...         
+                       +**#%%%%#*=-..         
+                       +*#%@@@@#+-.           
+                       =+*****+=:.            
+                         .......              
+                                              
+'@,
+        @'
+                                              
+               +++**++++++==-                 
+           =+***#######****++==-              
+         +**#####%%%%%####***++==-            
+        +*###%%%%%%%%%%%%###**++==-.          
+       +*###%%%@@@@@@@@@%%%##**++=-:.         
+      =+*###%%%@@@@@@@@@@%%##**++=--.         
+      =+**##%%%@@@@@@@@@@%%##**+==-::.        
+      -++**###%%%@@@@@@%%%##**++++==-.        
+       ==++***####%%%%####**++++*%#*=-.       
+        -==+++**********++++=+#%%%*=:.        
+         :--====+++++++====*%@@%%#*+=.        
+           ...::-----------=+*%@@%#*=-        
+                 ........::-==-:===::.        
+                       .=+*##*=:....:         
+                        =*##%%%#*+=-.         
+                        +#%@@@@#+-:.          
+                        =+*****+-..           
+                          ......              
+                                              
+'@,
+        @'
+                                              
+               +++***+++++==-                 
+           =+**########****++==-              
+         +**#####%%%%%#####**++==-            
+        +*###%%%%%%%%%%%%###**++==-:          
+       +**##%%%@@@@@@@@@%%%##**++=-:.         
+      =+*###%%%@@@@@@@@@@%%%##*++=--:         
+      =+**##%%%@@@@@@@@@@%%##**++=--:.        
+      =++**###%%%@@@@@@%%%#####**+==-.        
+       ==++**#####%%%%####**#%@@%#+=-..       
+       .-==+++************#%@@@%#=-.*.        
+         :--====++++++++#%@@%%%#**=.          
+           ..:---------===#%@@@@%*=-          
+                  ..:..::---.=++=::.          
+                       .=+++-....-==:         
+                        =**#####*+=-.         
+                        +#%%@@%*+-:.          
+                        =+*##*+=-..           
+                          ......              
+                                              
+'@,
+        @'
+                                              
+               +++****++++==-                 
+           =+**########****+++=-              
+         +**####%%%%%%#####**++==-            
+        +*###%%%%%%%%%%%%%###**++=-.          
+       +**##%%%%@@@@@@@@%%%###*++=-:.         
+      =+**##%%%@@@@@@@@@@@%%##*++=--.         
+      =+**###%%%@@@@@@@@@@%%##**+==-..        
+      -=+**###%%%%@@@@@%@@@%%##*++=-:.        
+       ==++***####%%%%%##%@@@%#*++..-..       
+        -==+++*********%@@@@@*+=:  #-.        
+         :--===++++++#%%%%%%##*+- .  .        
+           .:----------*%@@@@%#*-.   =        
+                 .::..:::=+++=-:.== ..        
+                       -==:...:=+*+=:         
+                        +***####*+=:.         
+                        *#%%%#*+=-..          
+                        ++****+-:..           
+                          ......              
+                                              
+'@,
+        @'
+                                              
+               ++++***++++==-                 
+            +***#######****++==-              
+         =+**####%%%%%#####**+++=-            
+        +**###%%%%%%%%%%%%###**+==-:          
+       =**###%%%@@@@@@@@@%%%##**+=--.         
+       +**###%%%@@@@@@@@@@%%##**+==-.         
+      =+**###%%%@@@@@@@@@@%%##*++=--:.        
+      -=+***###%%%%@@@@@@@%%##**++=-:.        
+       -=++***#####%#%%@@@@%##=...+--:.       
+        -==++++****#%%%%%%#*:    #+.. .       
+         :--===+++*###%%%%#*+    .    -       
+           .::----:=*%%@@@@#+=.=     #=.      
+                ....:.+++==-:.:+*  --:.       
+                      ::...:*#%#*+==.         
+                       =+*#####*==#..         
+                       *####*++=-:.           
+                       =+***++=-:.            
+                         .......              
+                                              
+'@,
+        @'
+                                              
+               =+++***++++==-                 
+            +***#######****++==-              
+          +**####%%%%%#####**++==-            
+        =**###%%%%%%%%%%%%###**+==-:          
+       =+**##%%%%@@@@@@@@%%%##*++=-:.         
+       =+*###%%%@@@@@@@@@@%%##**+=-:.         
+       =+**###%%%@@@@@@@@@%%##*++=-:..        
+       =++**###%%%@@@@@@%%%%##**++=--:        
+       :=++****#####%@@%%%#= .:#++== .:       
+        :-=++++**####%#*+.    *+-..   .       
+          :-===+**##%%%##     +..     =       
+           .::-:=*#%@@@@#+- **  =    %+:      
+               ...=++++=-:.+###   :==-..      
+                     ...-*@@@%%*-+-.          
+                     -=+*##%##*=.-..          
+                     =**#**+++.--.            
+                     .=+***+==-:.             
+                        .......               
+                                              
+'@,
+        @'
+                                              
+                +++***++++==-                 
+            =+***#######***+++=-:             
+          +**#####%%%%#####***+==-.           
+         +**###%%%%%%%%%%%###**+==-:          
+        +**###%%%%@@@@@@@%%%##*++=-:.         
+       =+**###%%%@@@@@@@@@%%##*++=--.         
+       =+***##%%%@@@@@@@@@%%##*++=-:..        
+       -=+***##%%%@@@@@@@@%%##**++==-.        
+        -=++**+*##%%@@%.  .+%#***= .=-:       
+         -==++****#*+       =--.     .        
+          :--=+##%%%#       ::       *-       
+            .-*#%@@@%#+   #   ++   %@*=:      
+              -==+++=-:=#%%+   *=+*==-.       
+                  ..:=%@@@@@%+*+=:..          
+                    =+*#%%=*=+%+..            
+                    ++**+**+#*.:.             
+                    -=+++++==-:.              
+                      ........                
+                                              
+'@,
+        @'
+                                              
+                =++**+++++==-:                
+             +***#######***+++=-:             
+           +**#####%%######***+==-:           
+         =+*###%%%%%%%%%%%###**+==-:          
+        =+*###%%%%@@@@@@@%%%##*++=-:.         
+        ++*###%%%@@@@@@@@@%%##*++=--..        
+        =+**##%%%@@@@@@@@@%%##*++=-:..        
+        =++**#%%%%@@@@@@@@%%##**++=-:.        
+        -=++=*#%%@@.  .%@@%%%=.  ++=-.        
+         :-==+**+        ==-       :.         
+          .:*#%%%        -:.       #+-        
+           +#%@@@%*-   %    #    @@%*=.       
+           :==+++===%@%%*   #+*%*+=-:.        
+               ..:+#%@@@@+=##*=-:..           
+                  =*##*+.=.-*--:              
+                  =+++++*++:=:.               
+                  :=++++++=--..               
+                     .......                  
+                                              
+'@
+    )
+}
+
+function Set-BlackWhiteTheme {
+    try {
+        $Host.UI.RawUI.BackgroundColor = "Black"
+        $Host.UI.RawUI.ForegroundColor = "White"
+    }
+    catch {
+        $null = $_
+    }
+}
+
 function Show-SplashScreen {
     if ($Script:SkipSplash) {
         return
     }
 
+    Set-BlackWhiteTheme
     try { $Host.UI.RawUI.CursorSize = 0 } catch { $null = $_ }
     Clear-Host
 
-    $winH = 30
+    $frames  = Get-SkullFrames
+    $frameW  = 46
+    $frameH  = 20
+    $winW    = Get-ConsoleWidth
+    $winH    = 30
     try { $winH = $Host.UI.RawUI.WindowSize.Height } catch { $null = $_ }
-    $topPad = [math]::Max(2, [math]::Floor($winH / 4))
-    Write-Host ("`n" * $topPad) -NoNewline
 
-    $logoTemplate = @"
-123444444443211234444444321112344444444321112344444443211234444444432112343211123432111234444444321
-1234321      123432112343211234321      1234321      1234321      1234321112343211234321
-123444444321 12343211234321123444444321  123444444321123444444321 12344444444321123444444321
-1234321      123432112343211234321             12343211234321      123432111234321      1234321
-1234444444432112343211234321123444444443211234444444321123444444443211234321112343211234444444321
-"@
-    $logo = Expand-RetroArt -Template $logoTemplate
-    foreach ($line in ($logo -split "`r?`n")) {
-        Write-Centered $line -ForegroundColor Green
-        Start-Sleep -Milliseconds 18
+    $padLeft = [math]::Max(0, [math]::Floor(($winW - $frameW) / 2))
+    $padStr  = " " * $padLeft
+    $topPad  = [math]::Max(1, [math]::Floor(($winH - $frameH - 5) / 2))
+    $title   = "E N E S E H S   //   W I N D O W S   O P T I M I Z E R   v{0}" -f $Script:Version
+    $sub     = "Trust, Safety & Modern Win11 Essentials"
+
+    # Full smooth 360-degree rotation (plus closing front frame)
+    $useCursorPos = $true
+    try {
+        [void][System.Console]::SetCursorPosition(0, 0)
+    }
+    catch {
+        $useCursorPos = $false
     }
 
-    Write-Host ""
-    $subTemplate = @"
-14141^4^14^414^_14^4141414^^1114^414^41^4^1^4^14_41^4^1^^414^^14^_
-14_4114114141414141414_41^^411141414^^11411141141411411_^114^^14^_
-1^1^1^^^1^1^1^^11^^^1^1^1^^^111^^^1^1111^11^^^1^1^1^^^1^^^1^^^1^1^
-"@
-    $sub = Expand-RetroArt -Template $subTemplate
-    foreach ($line in ($sub -split "`r?`n")) {
-        Write-Centered $line -ForegroundColor DarkGreen
-        Start-Sleep -Milliseconds 25
+    $totalSteps = $frames.Count + 1
+    for ($step = 0; $step -lt $totalSteps; $step++) {
+        $f = $frames[$step % $frames.Count]
+        $sb = New-Object System.Text.StringBuilder
+        for ($r = 0; $r -lt $topPad; $r++) {
+            [void]$sb.AppendLine()
+        }
+        foreach ($line in ($f -split "`r?`n")) {
+            [void]$sb.Append($padStr)
+            [void]$sb.AppendLine($line)
+        }
+        [void]$sb.AppendLine()
+        $tPad = [math]::Max(0, [math]::Floor(($winW - $title.Length) / 2))
+        [void]$sb.Append((" " * $tPad))
+        [void]$sb.AppendLine($title)
+        $sPad = [math]::Max(0, [math]::Floor(($winW - $sub.Length) / 2))
+        [void]$sb.Append((" " * $sPad))
+        [void]$sb.Append($sub)
+
+        if ($useCursorPos) {
+            try { [System.Console]::SetCursorPosition(0, 0) } catch { Clear-Host }
+        }
+        else {
+            Clear-Host
+        }
+
+        Write-Host $sb.ToString() -ForegroundColor White -BackgroundColor Black -NoNewline
+        Start-Sleep -Milliseconds 55
     }
 
-    Write-Host ""
-    Write-Centered ("v{0}  |  Trust, Safety & Win11 Essentials" -f $Script:Version) -ForegroundColor Gray
-    Start-Sleep -Milliseconds 350
-
+    Start-Sleep -Milliseconds 300
     try { $Host.UI.RawUI.CursorSize = 25 } catch { $null = $_ }
+    Clear-Host
 }
 
 function Show-Banner {
+    Set-BlackWhiteTheme
     Clear-Host
     Write-Host ""
 
-    $bannerTemplate = @"
-                14^^14^414^^14^^14^^141414^^1^14^^
-                14^^141414^^1^^414^^14^41^^4111^^4
-                1^^^1^1^1^^^1^^^1^^^1^1^1^^^111^^^
-14141^4^14^414^_14^4141414^^1114^414^41^4^1^4^14_41^4^1^^414^^14^_
-14_4114114141414141414_41^^411141414^^11411141141411411_^114^^14^_
-1^1^1^^^1^1^1^^11^^^1^1^1^^^111^^^1^1111^11^^^1^1^1^^^1^^^1^^^1^1^
-"@
-    $banner = Expand-RetroArt -Template $bannerTemplate
-    foreach ($line in ($banner -split "`r?`n")) {
-        Write-Centered $line -ForegroundColor Green
+    $bannerLines = @(
+        '  ______ _   _ ______  _____ ______ _    _  _____ ',
+        ' |  ____| \ | |  ____|/ ____|  ____| |  | |/ ____|',
+        ' | |__  |  \| | |__  | (___ | |__  | |__| | (___  ',
+        ' |  __| | . ` |  __|  \___ \|  __| |  __  |\___ \ ',
+        ' | |____| |\  | |____ ____) | |____| |  | |____) |',
+        ' |______|_| \_|______|_____/|______|_|  |_|_____/ ',
+        '',
+        'W I N D O W S   O P T I M I Z E R'
+    )
+    foreach ($line in $bannerLines) {
+        Write-Centered $line -ForegroundColor White
     }
 
     Write-Host ""
@@ -612,7 +1178,7 @@ function Show-Banner {
             $Script:SystemInfo.SystemDrive,
             $Script:SystemInfo.FreeDiskGB,
             $adminTag
-        Write-Centered $sysLine -ForegroundColor DarkCyan
+        Write-Centered $sysLine -ForegroundColor Gray
     }
     if ($Script:IsCrossAccountElevation) {
         Write-Centered ("{0} Cross-account UAC detected: HKCU (per-user) tweaks are blocked to protect the interactive user profile." -f $Script:GlyphWarn) -ForegroundColor Yellow
@@ -623,11 +1189,20 @@ function Show-Banner {
 function Confirm-Action {
     param(
         [Parameter(Mandatory = $true)]
-        [string]$Message
+        [string]$Message,
+        [switch]$DefaultNo
     )
 
-    $response = Read-Host ("{0} (Y/N)" -f $Message)
-    return ($response -eq "Y" -or $response -eq "y")
+    $hint     = if ($DefaultNo) { "(y/N)" } else { "(Y/n)" }
+    $response = (Read-Host ("{0} {1}" -f $Message, $hint)).Trim()
+
+    if ([string]::IsNullOrEmpty($response)) {
+        return (-not $DefaultNo)
+    }
+
+    if ($response -match "^(y|yes)$") { return $true }
+    if ($response -match "^(n|no)$")  { return $false }
+    return (-not $DefaultNo)
 }
 
 function Show-Progress {
@@ -2423,6 +2998,345 @@ function Show-HardwareOverview {
     }
 
     Wait-KeyPress
+}
+
+function Get-MicrosoftGenericKeys {
+    # Official publicly documented Microsoft KMS Client Setup Keys (GVLK)
+    # Require a valid digital license, Retail/MAK key, or authorized org KMS server to activate.
+    return @(
+        @{ Match = "Enterprise LTSC";       Edition = "Windows Enterprise LTSC";         Key = "M7XTQ-FN8P6-TTKYV-9D4CC-J462D" },
+        @{ Match = "Enterprise N";          Edition = "Windows Enterprise N";            Key = "DPH2V-TTNVB-4X9Q3-TJR4H-KHJW4" },
+        @{ Match = "Enterprise";            Edition = "Windows Enterprise";              Key = "NPPR9-FWDCX-D2C8J-H872K-2YT43" },
+        @{ Match = "Education N";           Edition = "Windows Education N";             Key = "2WH4N-8QGBV-H22JP-CT43Q-MDWWJ" },
+        @{ Match = "Education";             Edition = "Windows Education";               Key = "NW6C2-QMPVW-D7KKK-3GKT6-VCFB2" },
+        @{ Match = "Pro for Workstations";  Edition = "Windows Pro for Workstations";    Key = "NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J" },
+        @{ Match = "Pro N";                 Edition = "Windows Pro N";                   Key = "MH37W-N47XK-V7XM9-C7227-GCQG9" },
+        @{ Match = "Pro";                   Edition = "Windows Pro";                     Key = "W269N-WFGWX-YVC9B-4J6C9-T83GX" },
+        @{ Match = "Home Single Language";  Edition = "Windows Home Single Language";    Key = "7HNRX-D7KGG-3K4RQ-4WPJ4-YTDFH" },
+        @{ Match = "Home N";                Edition = "Windows Home N";                  Key = "3KHY7-WNT83-DGQKR-F7HPR-844BM" },
+        @{ Match = "Home";                  Edition = "Windows Home";                    Key = "TX9XD-98N7V-6WMQ6-BX7FG-H8Q99" }
+    )
+}
+
+function Invoke-Slmgr {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string[]]$Arguments
+    )
+
+    $slmgr = Join-Path $env:SystemRoot "System32\slmgr.vbs"
+    $out   = & cscript.exe //nologo $slmgr @Arguments 2>&1
+    return [PSCustomObject]@{
+        ExitCode = $LASTEXITCODE
+        Output   = ($out -join "`n").Trim()
+    }
+}
+
+function Install-UserProductKey {
+    Show-Banner
+    Write-Host "Activate Windows with Your Product Key" -ForegroundColor Yellow
+    Write-Host "  Enter a valid 25-character Retail/OEM/MAK product key." -ForegroundColor DarkGray
+    Write-Host ""
+
+    $key = (Read-Host "Product key (XXXXX-XXXXX-XXXXX-XXXXX-XXXXX, or 0 to cancel)").Trim().ToUpperInvariant()
+    if ($key -eq "0" -or [string]::IsNullOrEmpty($key)) { return }
+
+    if ($key -notmatch "^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$") {
+        Write-Host ("{0} Invalid product key format." -f $Script:GlyphCross) -ForegroundColor Red
+        Wait-KeyPress
+        return
+    }
+
+    try {
+        Write-Host "  Installing product key..." -ForegroundColor DarkGray
+        $r1 = Invoke-Slmgr -Arguments @("/ipk", $key)
+        if ($r1.Output) { Write-Host ("  {0}" -f $r1.Output) -ForegroundColor Cyan }
+
+        Write-Host "  Attempting online activation (/ato)..." -ForegroundColor DarkGray
+        $r2 = Invoke-Slmgr -Arguments @("/ato")
+        if ($r2.Output) { Write-Host ("  {0}" -f $r2.Output) -ForegroundColor $(if ($r2.ExitCode -eq 0) { "Green" } else { "Yellow" }) }
+        Write-Log -Level Info -Message ("slmgr /ipk + /ato completed (exit={0}/{1})" -f $r1.ExitCode, $r2.ExitCode)
+    }
+    catch {
+        Write-Host ("{0} Activation failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Install-GenericEditionKey {
+    Show-Banner
+    Write-Host "Install Official Microsoft Generic Edition Key (GVLK / Setup Key)" -ForegroundColor Yellow
+    Write-Host "  Note: Generic keys set the edition / KMS client channel. They still require" -ForegroundColor DarkGray
+    Write-Host "  a valid digital license or an authorized KMS/MAK server to activate." -ForegroundColor DarkGray
+    Write-Host ""
+
+    try {
+        $os      = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop
+        $caption = [string]$os.Caption
+        Write-Host ("  Detected Edition: {0}" -f $caption) -ForegroundColor Cyan
+
+        $catalog = Get-MicrosoftGenericKeys
+        $matched = $null
+        foreach ($entry in $catalog) {
+            if ($caption -match [regex]::Escape($entry.Match)) {
+                $matched = $entry
+                break
+            }
+        }
+
+        if (-not $matched) {
+            Write-Host ("{0} No automatic generic key match found for '{1}'." -f $Script:GlyphWarn, $caption) -ForegroundColor Yellow
+            Wait-KeyPress
+            return
+        }
+
+        Write-Host ("  Matched Key:      {0} ({1})" -f $matched.Key, $matched.Edition) -ForegroundColor White
+        if (-not (Confirm-Action "Install this official generic key?")) { return }
+
+        $res = Invoke-Slmgr -Arguments @("/ipk", $matched.Key)
+        Write-Host ("  {0}" -f $res.Output) -ForegroundColor $(if ($res.ExitCode -eq 0) { "Green" } else { "Yellow" })
+        Write-Log -Level Info -Message ("Installed generic key for {0} (exit={1})" -f $matched.Edition, $res.ExitCode)
+    }
+    catch {
+        Write-Host ("{0} Failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Set-AuthorizedKmsServer {
+    Show-Banner
+    Write-Host "Configure Authorized / Corporate KMS Server" -ForegroundColor Yellow
+    Write-Host "  Enter your organization's licensed KMS host (e.g., kms.corp.example.com or host:1688)." -ForegroundColor DarkGray
+    Write-Host "  No unauthorized third-party KMS servers are bundled." -ForegroundColor DarkGray
+    Write-Host ""
+
+    $kmsHost = (Read-Host "KMS server hostname/IP (0 to cancel)").Trim()
+    if ($kmsHost -eq "0" -or [string]::IsNullOrEmpty($kmsHost)) { return }
+
+    if ($kmsHost -notmatch "^[A-Za-z0-9._-]+(:\d{1,5})?$") {
+        Write-Host ("{0} Invalid hostname format." -f $Script:GlyphCross) -ForegroundColor Red
+        Wait-KeyPress
+        return
+    }
+
+    try {
+        $r1 = Invoke-Slmgr -Arguments @("/skms", $kmsHost)
+        Write-Host ("  {0}" -f $r1.Output) -ForegroundColor Cyan
+
+        if (Confirm-Action "Run activation against this KMS server now (/ato)?") {
+            $r2 = Invoke-Slmgr -Arguments @("/ato")
+            Write-Host ("  {0}" -f $r2.Output) -ForegroundColor $(if ($r2.ExitCode -eq 0) { "Green" } else { "Yellow" })
+        }
+        Write-Log -Level Info -Message ("Configured custom KMS host: {0}" -f $kmsHost)
+    }
+    catch {
+        Write-Host ("{0} KMS configuration failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Backup-AndRestoreLicenseTokens {
+    Show-Banner
+    Write-Host "Windows License Token Backup & Restore" -ForegroundColor Yellow
+    Write-Host "  Backs up real activation files from System32\spp\store\2.0\ (+ slmgr /rilc)." -ForegroundColor DarkGray
+    Write-Host ""
+    Write-Host "  [1] Backup current license tokens" -ForegroundColor White
+    Write-Host "  [2] Restore license tokens from a previous backup" -ForegroundColor White
+    Write-Host "  [0] Cancel" -ForegroundColor DarkGray
+    Write-Host ""
+
+    $opt      = (Read-Host "Enter selection").Trim()
+    $storeDir = Join-Path $env:SystemRoot "System32\spp\store\2.0"
+
+    if ($opt -eq "1") {
+        try {
+            if (-not (Test-Path -Path $storeDir)) {
+                Write-Host ("{0} SPP store directory not found: {1}" -f $Script:GlyphCross, $storeDir) -ForegroundColor Red
+                Wait-KeyPress
+                return
+            }
+
+            $destDir = Join-Path $Script:BackupDir ("License_{0}" -f (Get-Date -Format "yyyyMMdd_HHmmss"))
+            New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+
+            $copied = 0
+            foreach ($rel in @("tokens.dat", "data.dat", "cache\cache.dat")) {
+                $src = Join-Path $storeDir $rel
+                if (Test-Path -LiteralPath $src) {
+                    $dst = Join-Path $destDir (Split-Path -Leaf $rel)
+                    Copy-Item -LiteralPath $src -Destination $dst -Force -ErrorAction Stop
+                    $copied++
+                }
+            }
+
+            $dlv = Invoke-Slmgr -Arguments @("/dlv")
+            Set-Content -Path (Join-Path $destDir "slmgr_dlv.txt") -Value $dlv.Output -Encoding UTF8 -Force
+
+            Write-Host ("{0} Backed up {1} license file(s) to:" -f $Script:GlyphCheck, $copied) -ForegroundColor Green
+            Write-Host ("    {0}" -f $destDir) -ForegroundColor Cyan
+            Write-Log -Level Success -Message ("Backed up {0} license token files to {1}" -f $copied, $destDir)
+        }
+        catch {
+            Write-Host ("{0} Backup failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+        }
+        Wait-KeyPress
+    }
+    elseif ($opt -eq "2") {
+        $backups = @(Get-ChildItem -Path $Script:BackupDir -Directory -Filter "License_*" -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
+        if ($backups.Count -eq 0) {
+            Write-Host ("{0} No license backups found in {1}" -f $Script:GlyphWarn, $Script:BackupDir) -ForegroundColor Yellow
+            Wait-KeyPress
+            return
+        }
+
+        for ($i = 0; $i -lt $backups.Count; $i++) {
+            Write-Host ("  [{0}] {1}" -f ($i + 1), $backups[$i].Name) -ForegroundColor White
+        }
+        $sel = (Read-Host "`nSelect backup number to restore (0 to cancel)").Trim()
+        if ($sel -match "^\d+$" -and [int]$sel -ge 1 -and [int]$sel -le $backups.Count) {
+            $chosen = $backups[[int]$sel - 1]
+            if (-not (Confirm-Action ("Restore license tokens from '{0}'?" -f $chosen.Name) -DefaultNo)) { return }
+
+            try {
+                Stop-Service -Name "sppsvc" -Force -ErrorAction SilentlyContinue
+                foreach ($pair in @(
+                    @{ File = "tokens.dat"; Rel = "tokens.dat" },
+                    @{ File = "data.dat";   Rel = "data.dat" },
+                    @{ File = "cache.dat";  Rel = "cache\cache.dat" }
+                )) {
+                    $src = Join-Path $chosen.FullName $pair.File
+                    $dst = Join-Path $storeDir $pair.Rel
+                    if (Test-Path -LiteralPath $src) {
+                        Copy-Item -LiteralPath $src -Destination $dst -Force -ErrorAction Stop
+                    }
+                }
+                Start-Service -Name "sppsvc" -ErrorAction SilentlyContinue
+                $rilc = Invoke-Slmgr -Arguments @("/rilc")
+                Write-Host ("{0} License tokens restored and re-installed! (slmgr /rilc exit={1})" -f $Script:GlyphCheck, $rilc.ExitCode) -ForegroundColor Green
+                Write-Host "  Note: A reboot is recommended." -ForegroundColor Yellow
+            }
+            catch {
+                Start-Service -Name "sppsvc" -ErrorAction SilentlyContinue
+                Write-Host ("{0} Restore failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+            }
+        }
+        Wait-KeyPress
+    }
+}
+
+function Reset-ActivationPeriod {
+    Show-Banner
+    Write-Host "Renew Windows Grace / Evaluation Period (slmgr /rearm)" -ForegroundColor Yellow
+    Write-Host ""
+
+    try {
+        $sls = Get-CimInstance -ClassName SoftwareLicensingService -ErrorAction SilentlyContinue
+        if ($sls) {
+            Write-Host ("  Remaining Windows Rearms: {0}" -f $sls.RemainingWindowsReArmCount) -ForegroundColor Cyan
+        }
+
+        if (-not (Confirm-Action "Execute 'slmgr /rearm' (requires restart)?" -DefaultNo)) { return }
+        $res = Invoke-Slmgr -Arguments @("/rearm")
+        Write-Host ("  {0}" -f $res.Output) -ForegroundColor $(if ($res.ExitCode -eq 0) { "Green" } else { "Yellow" })
+        Write-Host "  Note: Restart Windows to complete the rearm." -ForegroundColor Yellow
+    }
+    catch {
+        Write-Host ("{0} Rearm failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Remove-ProductKey {
+    Show-Banner
+    Write-Host "Uninstall / Clear Windows Product Key" -ForegroundColor Yellow
+    Write-Host ("  {0} This removes the active key from Windows and the registry." -f $Script:GlyphWarn) -ForegroundColor Yellow
+    Write-Host ""
+
+    if (-not (Confirm-Action "Uninstall and clear the current Windows product key?" -DefaultNo)) { return }
+
+    try {
+        $r1 = Invoke-Slmgr -Arguments @("/upk")
+        Write-Host ("  /upk -> {0}" -f $r1.Output) -ForegroundColor Cyan
+        $r2 = Invoke-Slmgr -Arguments @("/cpky")
+        Write-Host ("  /cpky -> {0}" -f $r2.Output) -ForegroundColor Cyan
+        Write-Host ("`n{0} Product key uninstalled and cleared." -f $Script:GlyphCheck) -ForegroundColor Green
+    }
+    catch {
+        Write-Host ("{0} Removal failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Show-OfficeLicenseDiagnostics {
+    Show-Banner
+    Write-Host "Microsoft Office / 365 License Diagnostics (Read-Only)" -ForegroundColor Yellow
+    Write-Host ""
+
+    $candidates = @(
+        (Join-Path $env:ProgramFiles "Microsoft Office\Office16\OSPP.VBS"),
+        (Join-Path ${env:ProgramFiles(x86)} "Microsoft Office\Office16\OSPP.VBS"),
+        (Join-Path $env:ProgramFiles "Microsoft Office\Office15\OSPP.VBS"),
+        (Join-Path ${env:ProgramFiles(x86)} "Microsoft Office\Office15\OSPP.VBS")
+    )
+
+    $ospp = $null
+    foreach ($c in $candidates) {
+        if ($c -and (Test-Path -LiteralPath $c)) { $ospp = $c; break }
+    }
+
+    if (-not $ospp) {
+        Write-Host ("{0} Local Office ospp.vbs was not found (Microsoft 365 Apps may use Click-to-Run/account licensing)." -f $Script:GlyphWarn) -ForegroundColor Yellow
+        Wait-KeyPress
+        return
+    }
+
+    try {
+        Write-Host ("  Found: {0}`n" -f $ospp) -ForegroundColor DarkGray
+        & cscript.exe //nologo $ospp /dstatus
+    }
+    catch {
+        Write-Host ("{0} Office license query failed: {1}" -f $Script:GlyphCross, $_.Exception.Message) -ForegroundColor Red
+    }
+    Wait-KeyPress
+}
+
+function Show-LicenseMenu {
+    while ($true) {
+        Show-Banner
+        $inner = Get-MenuInnerWidth
+        Write-BoxTop -InnerWidth $inner
+        Write-BoxTitle -Title "WINDOWS LICENSE & ACTIVATION MANAGER" -InnerWidth $inner
+        Write-BoxDivider -InnerWidth $inner
+        Write-BoxRow -Text "[1] Detailed License & Activation Status (OEM / Channel / Expiry)" -InnerWidth $inner
+        Write-BoxRow -Text "[2] Activate Windows with Your Product Key (/ipk + /ato)" -InnerWidth $inner
+        Write-BoxRow -Text "[3] Install Official Microsoft Generic Edition Key (GVLK)" -InnerWidth $inner
+        Write-BoxRow -Text "[4] Configure Authorized / Corporate KMS Server (/skms + /ato)" -InnerWidth $inner
+        Write-BoxRow -Text "[5] Backup & Restore License Tokens (tokens.dat + /rilc)" -InnerWidth $inner
+        Write-BoxRow -Text "[6] Renew Grace / Evaluation Period (/rearm)" -InnerWidth $inner
+        Write-BoxRow -Text "[7] Uninstall / Clear Product Key (/upk + /cpky)" -InnerWidth $inner
+        Write-BoxRow -Text "[8] Microsoft Office License Status (Read-Only /dstatus)" -InnerWidth $inner
+        Write-BoxDivider -InnerWidth $inner
+        Write-BoxRow -Text "[0] Return to Main Menu" -InnerWidth $inner
+        Write-BoxBottom -InnerWidth $inner
+        Write-Host ""
+
+        $choice = (Read-Host "Enter selection").Trim()
+        switch ($choice) {
+            "1" { Show-LicenseDiagnostics }
+            "2" { Install-UserProductKey }
+            "3" { Install-GenericEditionKey }
+            "4" { Set-AuthorizedKmsServer }
+            "5" { Backup-AndRestoreLicenseTokens }
+            "6" { Reset-ActivationPeriod }
+            "7" { Remove-ProductKey }
+            "8" { Show-OfficeLicenseDiagnostics }
+            "0" { return }
+            default {
+                Write-Host "Invalid selection. Please try again." -ForegroundColor Red
+                Start-Sleep -Seconds 1
+            }
+        }
+    }
 }
 
 function Show-DiagnosticsMenu {
@@ -4562,7 +5476,8 @@ function Show-MainMenu {
             Write-BoxRow -Text "[5] Undo / Restore Applied Tweaks" -Badge $undoBadge -BadgeColor $undoColor -InnerWidth $inner
             Write-BoxRow -Text "[6] Tweak Apps (Winget Catalog)" -InnerWidth $inner
             Write-BoxRow -Text "[7] System Diagnostics (Hardware, WinSAT & License)" -InnerWidth $inner
-            Write-BoxRow -Text "[8] About" -InnerWidth $inner
+            Write-BoxRow -Text "[8] Windows License & Activation Manager" -InnerWidth $inner
+            Write-BoxRow -Text "[9] About" -InnerWidth $inner
             Write-BoxDivider -InnerWidth $inner
             Write-BoxRow -Text "[0] Exit" -TextColor DarkGray -InnerWidth $inner
             Write-BoxBottom -InnerWidth $inner
@@ -4578,7 +5493,8 @@ function Show-MainMenu {
                 "5" { Show-UndoMenu }
                 "6" { Show-TweakAppsMenu }
                 "7" { Show-DiagnosticsMenu }
-                "8" { Show-About }
+                "8" { Show-LicenseMenu }
+                "9" { Show-About }
                 "0" { return }
                 default {
                     Write-Host "Invalid selection. Please try again." -ForegroundColor Red
